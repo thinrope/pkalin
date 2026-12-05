@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>kalin@thinrope.net</email>
+		<name>Kalin Kozhuharov</name>
+	</maintainer>
+	<upstream>
+		<doc>https://docs.cloud.google.com/sdk/gcloud/reference</doc>
+		<changelog>https://docs.cloud.google.com/sdk/docs/release-notes</changelog>
+		<bugs-to>https://google.com</bugs-to>
+	</upstream>
+</pkgmetadata>
