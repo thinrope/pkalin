@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,12 +11,13 @@ SRC_URI="https://code.sits.lu/foss/xmount/-/archive/${PV}/${P}.tar.bz2"
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+aff +ewf"
+IUSE="+aff +aff4 +ewf"
 
 BDEPEND="virtual/pkgconfig"
-RDEPEND="sys-libs/zlib
+RDEPEND="virtual/zlib
 	sys-fs/fuse:*
 	aff? ( app-forensics/afflib )
+	aff4? ( app-forensics/aff4-cpp-lite )
 	ewf? ( app-forensics/libewf )"
 DEPEND="${RDEPEND}"
 
