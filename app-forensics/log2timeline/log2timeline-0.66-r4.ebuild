@@ -1,18 +1,17 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 inherit perl-module
 
 DESCRIPTION="Create forensic supertimelines in Perl"
 HOMEPAGE="https://github.com/thinrope/log2timeline"
-SRC_URI="https://github.com/thinrope/log2timeline/archive/v${PV}.tar.gz"
+SRC_URI="https://github.com/thinrope/log2timeline/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE=""
 
 DEPEND="media-libs/exiftool
 	>=dev-perl/Archive-Zip-1.18
@@ -44,6 +43,6 @@ src_prepare() {
 
 src_install() {
 	emake DESTDIR="${D}" install
-	rm ${D}/usr/bin/log2timeline ${D}/usr/bin/faersluskra2timalina
-	rm ${D}/usr/share/man/man1/faersluskra2timalina.1
+	rm "${D}/usr/bin/log2timeline" "${D}/usr/bin/faersluskra2timalina"
+	rm "${D}/usr/share/man/man1/faersluskra2timalina.1"
 }
