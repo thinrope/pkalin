@@ -1,0 +1,30 @@
+--- A/pyproject.toml-	2026-12-05 19:25:10.101163475 +0100
++++ B/pyproject.toml	2026-12-05 19:27:57.685579041 +0100
+@@ -6,7 +6,7 @@
+ authors = [
+     { name = "Dean Gardiner", email = "me@dgardiner.net" }
+ ]
+-license = {text = "BitTorrent Open Source License"}
++license = "BitTorrent-1.1"
+ keywords = [
+     "bittorrent",
+     "bencode",
+@@ -15,7 +15,6 @@
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
+-    "License :: Other/Proprietary License",
+     "Operating System :: OS Independent",
+     "Programming Language :: Python",
+     "Programming Language :: Python :: 2",
+@@ -28,4 +27,8 @@
+ repository = "https://github.com/fuzeman/bencode.py"
+ 
+ [tool.setuptools]
+-packages = ["bencode", "bencodepy"]
+\ No newline at end of file
++packages = ["bencode", "bencodepy"]
++
++[build-system]
++requires = ["setuptools"]
++build-backend = "setuptools.build_meta"
