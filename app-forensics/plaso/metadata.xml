@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>kalin@thinrope.net</email>
+		<name>Kalin Kozhuharov</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">log2timeline/plaso</remote-id>
+		<doc>https://plaso.readthedocs.io/en/latest/</doc>
+		<bugs-to>https://github.com/log2timeline/plaso/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
