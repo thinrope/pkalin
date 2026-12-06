@@ -1,9 +1,9 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-inherit flag-o-matic
+inherit flag-o-matic autotools
 
 DESCRIPTION="Unified Nucleic Acid Folding and hybridization package"
 HOMEPAGE="http://mfold.rna.albany.edu/"
@@ -12,18 +12,36 @@ SRC_URI="http://dinamelt.bioinfo.rpi.edu/download/${P}.tar.bz2"
 LICENSE="unafold"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
-IUSE="custom-cflags +postscript"
+IUSE="custom-cflags +postscript test"
+RESTRICT="!test? ( test )"
 
-DEPEND="postscript? ( >=sci-biology/mfold_util-4.7 )"
-RDEPEND="${DEPEND}"
+RDEPEND="
+	media-libs/freeglut
+	media-libs/gd
+	virtual/opengl
+	postscript? ( >=sci-biology/mfold_util-4.7 )
+"
+DEPEND="${RDEPEND}"
+BDEPEND="
+	dev-build/autoconf-archive
+	dev-lang/perl
+	test? ( dev-perl/XML-Parser )
+"
+
+PATCHES=(
+	"${FILESDIR}"/${P}-autotools.patch
+	"${FILESDIR}"/${P}-clang16.patch
+)
 
 src_prepare() {
 	# recommended in README
 	use custom-cflags || append-flags -O3
 
-	# version was not updated upstream apparently
-	sed \
-		-e 's:hybrid (UNAFold) 3.7:hybrid (UNAFold) 3.8:g' \
-		-i tests/hybrid.tml || die
 	eapply_user
+	default
+	eautoreconf
+}
+
+src_configure() {
+	econf --disable-coverage
 }
