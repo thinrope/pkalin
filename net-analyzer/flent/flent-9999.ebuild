@@ -14,7 +14,7 @@ EGIT_REPO_URI="https://github.com/tohojo/${PN}"
 
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS=""
 IUSE="+gui"
 
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
@@ -22,7 +22,9 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RDEPEND="${PYTHON_DEPS}
 	gui? (
 		>=dev-python/matplotlib-3.10.0[${PYTHON_USEDEP}]
-		dev-python/pyqt6[${PYTHON_USEDEP}] )
+		dev-python/pyside:=[${PYTHON_USEDEP}]
+		>=dev-python/qtpy-2.4.3-r4[${PYTHON_USEDEP}]
+	)
 	net-analyzer/netperf[demo]
 	net-misc/iperf
 	net-analyzer/fping
