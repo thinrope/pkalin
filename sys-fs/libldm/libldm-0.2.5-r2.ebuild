@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit autotools
+
 DESCRIPTION="Tool for managing windows's LDM partitions"
 HOMEPAGE="https://github.com/mdbooth/libldm"
 SRC_URI="https://github.com/mdbooth/${PN}/archive/${P}.tar.gz"
@@ -12,14 +14,13 @@ SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="mirror"
 DEPEND="
-	>=sys-libs/zlib-1.2
+	virtual/zlib:=
 	dev-libs/glib:2
 	dev-libs/json-glib
 	dev-util/gtk-doc
 	sys-apps/util-linux
 	sys-fs/lvm2"
 
-inherit autotools flag-o-matic
 PATCHES=(
 	"${FILESDIR}/${P}_f0321d8.patch"
 )
@@ -35,4 +36,9 @@ src_prepare() {
 src_unpack() {
 	unpack ${A}
 	mv "libldm-${P}" "${P}"
+}
+
+src_install() {
+	default
+	find "${ED}" -name '*.la' -delete
 }
