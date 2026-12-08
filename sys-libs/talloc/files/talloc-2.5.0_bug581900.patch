@@ -1,0 +1,43 @@
+From: Kalin Kozhuharov <kalin@thinrope.net>
+Subject: [PATCH] waf: gccdeps: pass -MF explicitly for each compilation task (BGO #581900)
+
+When gccdeps.py enables -MD/-MMD, it relies on the compiler implicitly
+deriving the .d output path from the -o object filename. Distributed
+compiler wrappers such as distcc strip -MMD from remote compilation
+commands and only emit dependency files during local preprocessing when
+an explicit -MF <path> argument is present.
+
+Pass -MF <depfile> in the wrapped task's exec_command() using the same
+.o -> .d substitution used by post_run(), ensuring compiler wrappers
+always write the dependency file where waf expects it.
+
+Bug: https://bugs.gentoo.org/581900
+Assisted-by: Gemini (Google)
+Signed-off-by: Kalin Kozhuharov <kalin@thinrope.net>
+--- a/third_party/waf/waflib/extras/gccdeps.py
++++ b/third_party/waf/waflib/extras/gccdeps.py
+@@ -189,12 +189,24 @@
+ 	bld.raw_deps[key] = []
+ 	return Utils.SIG_NIL
+ 
++def exec_command(self, cmd, **kw):
++	if (
++		isinstance(cmd, list)
++		and self.__class__.__name__ in self.env.ENABLE_GCCDEPS
++		and self.outputs
++		and '-MF' not in cmd
++	):
++		deps_filename = re_o.sub('.d', self.outputs[0].bldpath())
++		cmd = list(cmd) + ['-MF', deps_filename]
++	return super(self.derived_gccdeps, self).exec_command(cmd, **kw)
++
+ def wrap_compiled_task(classname):
+ 	derived_class = type(classname, (Task.classes[classname],), {})
+ 	derived_class.derived_gccdeps = derived_class
+ 	derived_class.post_run = post_run
+ 	derived_class.scan = scan
+ 	derived_class.sig_implicit_deps = sig_implicit_deps
++	derived_class.exec_command = exec_command
+ 
+ for k in ('asm', 'c', 'cxx'):
+ 	if k in Task.classes:
